@@ -377,16 +377,29 @@ export default function App() {
   const currentFloor = qrFloorId ? floors.find((f) => f.id === qrFloorId) || null : null;
 
   return (
-    <div style={{ colorScheme: 'light', textAlign: 'left', height: '100dvh', boxSizing: 'border-box', background: '#EDE6DC', fontFamily: UI.font, color: UI.navy, display: 'flex', justifyContent: 'center', padding: '10px 8px' }}>
+    <div style={{ colorScheme: 'light', textAlign: 'left', height: '100dvh', boxSizing: 'border-box', background: 'linear-gradient(135deg, #F7F8FA 0%, #EEF2F6 100%)', fontFamily: UI.font, color: UI.navy, display: 'flex', justifyContent: 'center', padding: '10px 8px' }}>
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&display=swap" />
-      {/* ให้หัวข้อ ปุ่ม และช่องกรอกใช้ฟอนต์ Kanit เดียวกันทั้งเว็บ (index.css ตั้ง h1/h2 เป็นฟอนต์อื่น) */}
-      <style>{'h1, h2, h3, h4, strong, button, input, select, textarea { font-family: inherit; } h1, h2 { letter-spacing: normal; }'}</style>
-      <div style={{ width: '100%', maxWidth: '560px', height: '100%', display: 'flex', flexDirection: 'column', background: UI.cream, border: `2px solid ${UI.navy}`, borderRadius: '24px', boxShadow: `6px 6px 0 ${UI.navy}`, overflow: 'hidden' }}>
-        <header style={{ flexShrink: 0, zIndex: 10, background: '#ffffff', padding: '12px 14px', display: 'flex', alignItems: 'center', gap: '10px', borderBottom: `2px solid ${UI.navy}` }}>
+      <style>{`
+        html, body, #root { margin: 0; min-height: 100%; }
+        #root { width: 100%; max-width: none; border: 0; }
+        h1, h2, h3, h4, strong, button, input, select, textarea { font-family: inherit; }
+        h1, h2 { letter-spacing: normal; }
+        button, input, select, textarea { outline: none; }
+        button { transition: transform .16s ease, box-shadow .16s ease, background-color .16s ease; }
+        button:active { transform: scale(.985); }
+        button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { box-shadow: 0 0 0 3px rgba(229,106,50,.18) !important; }
+        main::-webkit-scrollbar, [style*="overflow-y: auto"]::-webkit-scrollbar { width: 6px; }
+        main::-webkit-scrollbar-thumb, [style*="overflow-y: auto"]::-webkit-scrollbar-thumb { background: #D7DCE5; border-radius: 999px; }
+        @media (max-width: 640px) {
+          #root { min-height: 100dvh; }
+        }
+      `}</style>
+      <div style={{ width: '100%', maxWidth: '560px', height: '100%', display: 'flex', flexDirection: 'column', background: UI.cream, border: `1px solid ${UI.line}`, borderRadius: '20px', boxShadow: '0 16px 48px rgba(23,32,51,.10)', overflow: 'hidden' }}>
+        <header style={{ flexShrink: 0, zIndex: 10, background: 'rgba(255,255,255,.96)', padding: '12px 14px', display: 'flex', alignItems: 'center', gap: '10px', borderBottom: `1px solid ${UI.line}` }}>
           {onLanding ? (
             <img src="/favicon.svg" alt="KBU Parking" width="38" height="38" style={{ display: 'block', borderRadius: '10px' }} />
           ) : (
-            <button onClick={goBack} aria-label="ย้อนกลับ" style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#fff', color: UI.navy, border: `2px solid ${UI.navy}`, boxShadow: `2px 2px 0 ${UI.navy}`, fontWeight: 800, fontSize: '20px', cursor: 'pointer', fontFamily: UI.font }}>‹</button>
+            <button onClick={goBack} aria-label="ย้อนกลับ" style={{ width: '38px', height: '38px', borderRadius: '12px', background: '#fff', color: UI.navy, border: `1px solid ${UI.line}`, boxShadow: '0 4px 12px rgba(23,32,51,.08)', fontWeight: 700, fontSize: '20px', cursor: 'pointer', fontFamily: UI.font }}>‹</button>
           )}
           <div>
             <strong style={{ fontSize: '18px', display: 'block', lineHeight: 1.2 }}>{pageTitle}</strong>

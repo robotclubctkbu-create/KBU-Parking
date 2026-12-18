@@ -2,25 +2,25 @@ import { useEffect, useRef, useState } from 'react';
 import { STAFF_USERS } from './data';
 
 export const UI = {
-  navy: '#1E2A3A',
-  cream: '#FAF6EF',
-  orange: '#E8590C',
-  yellow: '#FACC15',
-  free: '#059669',
-  freeFill: '#10B981',
-  busy: '#E11D48',
-  busyBg: '#FFE4E6',
-  freeBg: '#D1FAE5',
-  gray: '#5B6573',
-  line: '#D9DEE5',
+  navy: '#172033',
+  cream: '#F8FAFC',
+  orange: '#E56A32',
+  yellow: '#F7C948',
+  free: '#16866F',
+  freeFill: '#25A78B',
+  busy: '#D95B6A',
+  busyBg: '#FFF1F2',
+  freeBg: '#ECF8F4',
+  gray: '#667085',
+  line: '#E7EAF0',
   font: "'Kanit', 'Leelawadee UI', 'Segoe UI', sans-serif",
 };
 
 export const card = {
   background: '#ffffff',
-  border: `2px solid ${UI.navy}`,
-  borderRadius: '20px',
-  boxShadow: `4px 4px 0 ${UI.navy}`,
+  border: `1px solid ${UI.line}`,
+  borderRadius: '16px',
+  boxShadow: '0 8px 24px rgba(23, 32, 51, 0.06)',
 };
 
 const inputStyle = {
@@ -36,10 +36,10 @@ const inputStyle = {
 // ===== หน้าแรก: อาคารจอดรถหลัก =====
 export function LandingPage({ onEnter, onOpenStaff }) {
   return (
-    <div style={{ display: 'grid', gap: '18px', justifyItems: 'center', textAlign: 'center', padding: '28px 6px' }}>
+    <div style={{ display: 'grid', gap: '16px', justifyItems: 'center', textAlign: 'center', padding: '20px 6px' }}>
       <div style={{ display: 'grid', gap: '8px', justifyItems: 'center' }}>
-        <h1 style={{ margin: 0, fontSize: '32px', fontWeight: 800, color: UI.navy }}>อาคารจอดรถหลัก</h1>
-        <span style={{ fontSize: '15px', fontWeight: 800, color: UI.orange, background: '#FFF1E6', border: '1px solid #FDBA74', borderRadius: '8px', padding: '4px 12px', letterSpacing: '0.5px' }}>
+        <h1 style={{ margin: 0, fontSize: '30px', fontWeight: 700, color: UI.navy }}>อาคารจอดรถหลัก</h1>
+        <span style={{ fontSize: '13px', fontWeight: 700, color: UI.orange, background: '#FFF3EC', border: '1px solid #F6C7AF', borderRadius: '999px', padding: '4px 12px', letterSpacing: '0.5px' }}>
           KBU PARKING
         </span>
       </div>
@@ -119,13 +119,13 @@ export function LandingPage({ onEnter, onOpenStaff }) {
 
       <button
         onClick={onEnter}
-        style={{ ...card, width: '100%', maxWidth: '380px', background: UI.yellow, padding: '16px', fontSize: '20px', fontWeight: 800, color: UI.navy, cursor: 'pointer', fontFamily: UI.font }}
+        style={{ ...card, width: '100%', maxWidth: '380px', border: `1px solid ${UI.navy}`, background: UI.navy, padding: '15px', fontSize: '17px', fontWeight: 700, color: '#fff', cursor: 'pointer', fontFamily: UI.font, borderRadius: '14px' }}
       >
         เข้าสู่อาคารจอดรถ →
       </button>
       <button
         onClick={onOpenStaff}
-        style={{ ...card, boxShadow: `3px 3px 0 ${UI.navy}`, width: '100%', maxWidth: '380px', borderRadius: '16px', padding: '12px', fontSize: '15px', fontWeight: 700, color: UI.navy, cursor: 'pointer', fontFamily: UI.font }}
+        style={{ ...card, boxShadow: 'none', width: '100%', maxWidth: '380px', borderRadius: '14px', padding: '12px', fontSize: '15px', fontWeight: 600, color: UI.navy, cursor: 'pointer', fontFamily: UI.font }}
       >
         ลงทะเบียนสำหรับเจ้าหน้าที่
       </button>
@@ -439,9 +439,9 @@ function Slot({ slot, showPlate, selected, onClick }) {
       onClick={onClick}
       aria-label={`${slot.code} ${slot.busy ? 'ไม่ว่าง' : 'ว่าง'}`}
       style={{
-        border: `2px solid ${c.line}`,
+        border: `1px solid ${selected ? UI.navy : c.line}`,
         background: c.bg,
-        borderRadius: '12px',
+        borderRadius: '10px',
         padding: '7px 10px',
         display: 'flex',
         flexDirection: 'column',
@@ -455,7 +455,7 @@ function Slot({ slot, showPlate, selected, onClick }) {
         boxSizing: 'border-box',
         textAlign: 'left',
         cursor: onClick ? 'pointer' : 'default',
-        boxShadow: selected ? `3px 3px 0 ${UI.navy}` : onClick ? `2px 2px 0 ${c.line}` : 'none',
+        boxShadow: selected ? '0 6px 14px rgba(23,32,51,.10)' : 'none',
         fontFamily: UI.font,
       }}
     >
@@ -519,10 +519,10 @@ function FloorBoard({ floors, selected, onSelect, slots, showPlate = false, onSl
 
   return (
     <>
-      <div style={{ ...card, padding: '12px', display: 'grid', gap: '8px', flexShrink: 0 }}>
+      <div style={{ ...card, padding: '12px', display: 'grid', gap: '8px', flexShrink: 0, boxShadow: '0 4px 16px rgba(23,32,51,.04)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
           <strong style={{ fontSize: '17px', color: UI.navy }}>{selected.name} · {selected.sub_label}</strong>
-          <span style={{ background: UI.navy, color: '#fff', borderRadius: '10px', padding: '3px 10px', fontSize: '13px', fontWeight: 700, whiteSpace: 'nowrap' }}>
+          <span style={{ background: '#EEF2F6', color: UI.navy, borderRadius: '999px', padding: '4px 10px', fontSize: '13px', fontWeight: 700, whiteSpace: 'nowrap' }}>
             ว่าง {currentFree} / {selected.total}
           </span>
         </div>
@@ -539,8 +539,8 @@ function FloorBoard({ floors, selected, onSelect, slots, showPlate = false, onSl
                 style={{
                   background: active ? UI.orange : '#fff',
                   color: active ? '#fff' : UI.navy,
-                  border: `2px solid ${active ? UI.navy : UI.line}`,
-                  boxShadow: active ? `2px 2px 0 ${UI.navy}` : 'none',
+                  border: `1px solid ${active ? UI.orange : UI.line}`,
+                  boxShadow: active ? '0 6px 14px rgba(229,106,50,.16)' : 'none',
                   borderRadius: '10px',
                   padding: '5px 2px',
                   cursor: 'pointer',
@@ -782,7 +782,7 @@ export function QrFloorPage({ floor, slots = [], onSubmitParking, onBackOverview
   // ===== ขั้นที่ 1: เลือกช่องจอด =====
   if (step === 'pick') {
     return (
-      <div style={{ ...card, padding: '14px', display: 'flex', flexDirection: 'column', gap: '10px', flex: 1, minHeight: 0 }}>
+      <div style={{ ...card, padding: '14px', display: 'flex', flexDirection: 'column', gap: '10px', flex: 1, minHeight: 0, boxShadow: '0 6px 20px rgba(23,32,51,.05)' }}>
         <div style={{ flexShrink: 0 }}>
           <span style={{ fontSize: '13px', fontWeight: 700, background: '#FFF1E6', color: UI.orange, padding: '5px 10px', borderRadius: '999px' }}>
             ขั้นที่ 1 จาก 2 · เลือกช่องจอด
@@ -1204,7 +1204,7 @@ export function StaffPage({ staff, onLogout, onLoadDayLogs, onResetAll, floors =
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', flex: 1, minHeight: 0 }}>
-      <div style={{ ...card, boxShadow: `4px 4px 0 ${UI.orange}`, padding: '10px 12px', display: 'grid', gap: '8px', flexShrink: 0 }}>
+      <div style={{ ...card, boxShadow: '0 6px 20px rgba(23,32,51,.06)', padding: '10px 12px', display: 'grid', gap: '8px', flexShrink: 0 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
           <strong style={{ fontSize: '17px' }}><span style={{ color: UI.freeFill }}>●</span> {staff.name}</strong>
           <div style={{ display: 'flex', gap: '6px' }}>
